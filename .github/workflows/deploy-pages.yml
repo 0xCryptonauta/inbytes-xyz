@@ -1,0 +1,80 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "privacy.html"
+      - "security.html"
+      - "404.html"
+      - "styles.css"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "site.webmanifest"
+      - "_headers"
+      - "_redirects"
+      - ".well-known/security.txt"
+      - "IB_icon.png"
+      - "IB_icon-60.png"
+      - "og-image.png"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Validate HTML
+        run: npx --yes html-validate@11.23.0 index.html privacy.html security.html 404.html
+
+      - name: Require Cloudflare token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret with Account > Cloudflare Pages > Edit."
+            exit 1
+          fi
+
+      - name: Stage site
+        run: |
+          mkdir -p .pages-deploy/.well-known
+          cp index.html privacy.html security.html 404.html styles.css robots.txt sitemap.xml site.webmanifest _headers _redirects IB_icon.png IB_icon-60.png og-image.png .pages-deploy/
+          cp .well-known/security.txt .pages-deploy/.well-known/
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: f0825dc7dca5f6831a9beb091e7f585e
+        run: |
+          npx --yes wrangler@4 pages deploy .pages-deploy \
+            --project-name inbytes-root \
+            --branch main \
+            --commit-hash "${GITHUB_SHA}" \
+            --commit-message "Deploy ${GITHUB_SHA}" \
+            --commit-dirty=true
+
+      - name: Verify production
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS https://inbytes-root.pages.dev/ | grep -qF "local-first memory app"; then
+              echo "Production site is serving the expected copy."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Production verification failed." >&2
+          exit 1

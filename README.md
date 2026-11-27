@@ -50,16 +50,27 @@ flex/grid display removes them.
 - **Custom domains:** `inbytes.xyz` and `www.inbytes.xyz` (`www` permanently
   redirects to the apex)
 
-### First deploy
+### Automatic deploy (GitHub Actions)
+
+Pushes to `main` deploy through `.github/workflows/deploy-pages.yml`. Add a
+Cloudflare API token with **Account → Cloudflare Pages → Edit** as the
+`CLOUDFLARE_API_TOKEN` repository secret. The workflow validates the HTML,
+stages only the public site files, deploys `inbytes-root`, and verifies the
+production copy.
+
+This bypasses the Cloudflare GitHub App's one-personal-GitHub-user-per-connection
+limitation. Connecting the repository through the Pages dashboard is optional;
+if used, the Cloudflare connection must be authorized as `0xCryptonauta`.
 
 The project was created through the Cloudflare API and the initial deployment
 was uploaded with Wrangler from a clean staging directory.
 
-To enable automatic deploys, connect the repository in the Pages dashboard:
+### Optional: Git integration
 
-1. Workers & Pages → `inbytes-root` → Settings → Builds & deployments.
-2. Connect `0xCryptonauta/inbytes-xyz`.
-3. Production branch `main`, build command empty, output directory `.`.
+If you use the Pages dashboard instead of the workflow, connect
+`0xCryptonauta/inbytes-xyz` with production branch `main`, no build command, and
+output directory `.`. The Cloudflare GitHub App must be installed on and
+authorized for `0xCryptonauta`.
 
 ### DNS and TLS
 
@@ -87,8 +98,6 @@ curl -fsS https://memoria.inbytes.xyz/ >/dev/null
 Expected: the apex returns HTTP 200 with HTML, `www` returns a permanent
 redirect to the apex, the landing copy is present, `security.txt` is reachable,
 and both app hosts still return successfully.
-
-## Repository rules
 
 ## Repository rules
 
