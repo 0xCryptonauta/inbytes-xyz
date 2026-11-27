@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#0a0a0a">
   <title>Privacy — InBytes</title>
   <meta name="description" content="How Anthology handles local data, optional on-chain publishing, wallet connections, and third-party content.">
   <link rel="canonical" href="https://inbytes.xyz/privacy">
@@ -29,11 +29,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">IB</span>
-        <a class="brand-name" href="/">InBytes</a>
-        <span class="brand-product">Anthology</span>
-      </div>
+      <a class="brand" href="/">
+        <img src="/IB_icon-60.png" alt="" width="30" height="29">
+        <span class="brand-name">Anthology</span>
+        <span class="brand-owner">InBytes</span>
+      </a>
 
       <nav class="site-nav" aria-label="Primary">
         <ul role="list">
@@ -46,49 +46,69 @@
   </header>
 
   <main>
-    <div class="page-header">
+    <section class="page-hero">
       <div class="container">
         <p class="eyebrow">InBytes / Trust</p>
-        <h1 id="page-title" tabindex="-1">Privacy</h1>
-        <p class="page-lede">How Anthology handles your data, and what changes when you choose to publish.</p>
+        <h1 class="display-lg" id="page-title" tabindex="-1">Privacy</h1>
+        <p class="lead">How Anthology handles your data, and what changes when you choose to publish.</p>
         <p class="page-meta">Last updated <time datetime="2026-11-27">27 November 2026</time></p>
       </div>
-    </div>
+    </section>
 
-    <div class="container">
-      <div class="prose">
-        <h2>Local-first by default</h2>
-        <p>Anthology stores local anthologies and memoirs in your browser's <code>localStorage</code> on your device. There is no Anthology account and no InBytes-operated backend. Local data is not uploaded to us.</p>
+    <section class="content-band">
+      <div class="container">
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">01</span> / Storage</p>
+          <h2 class="display-sm">Local-first by default</h2>
+          <p>Anthology stores local anthologies and memoirs in your browser's <code>localStorage</code> on your device. There is no Anthology account and no InBytes-operated backend. Local data is not uploaded to us.</p>
+        </section>
 
-        <h2>Optional on-chain publishing</h2>
-        <p>Publishing is optional. If you choose to publish, the public wallet address and the content you publish are sent to Arbitrum, a public blockchain. That data is public and permanent. Anyone can read it, and clearing your browser cannot remove it.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">02</span> / Publishing</p>
+          <h2 class="display-sm">Optional on-chain publishing</h2>
+          <p>Publishing is optional. If you choose to publish, the public wallet address and the content you publish are sent to Arbitrum, a public blockchain. That data is public and permanent. Anyone can read it, and clearing your browser cannot remove it.</p>
+        </section>
 
-        <h2>Wallet connection</h2>
-        <p>If you connect a wallet, the wallet provider may see your public address and the requests the app makes. Anthology does not request, collect, or store seed phrases or private keys.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">03</span> / Wallet</p>
+          <h2 class="display-sm">Wallet connection</h2>
+          <p>If you connect a wallet, the wallet provider may see your public address and the requests the app makes. Anthology does not request, collect, or store seed phrases or private keys.</p>
+        </section>
 
-        <h2>Deleting local data</h2>
-        <p>Clearing your browser storage removes local-only data from your device. It does not remove anything you published on-chain.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">04</span> / Deletion</p>
+          <h2 class="display-sm">Deleting local data</h2>
+          <p>Clearing your browser storage removes local-only data from your device. It does not remove anything you published on-chain.</p>
+        </section>
 
-        <h2>Third-party content</h2>
-        <p>Anthology can render user-chosen embeds from third-party services. Those embeds are user-controlled: they load only when you choose to open one, and the third-party service may receive your IP address and request metadata.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">05</span> / Embeds</p>
+          <h2 class="display-sm">Third-party content</h2>
+          <p>Anthology can render user-chosen embeds from third-party services. Those embeds are user-controlled: they load only when you choose to open one, and the third-party service may receive your IP address and request metadata.</p>
+        </section>
 
-        <h2>Network requests</h2>
-        <p>When you use on-chain features, Anthology reads contract data from a public Arbitrum RPC endpoint. When you use link auto-fill, it may query public metadata services. Those services receive your IP address and the request. This trust site sets no cookies and runs no analytics.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">06</span> / Network</p>
+          <h2 class="display-sm">Network requests</h2>
+          <p>When you use on-chain features, Anthology reads contract data from a public Arbitrum RPC endpoint. When you use link auto-fill, it may query public metadata services. Those services receive your IP address and the request. This trust site sets no cookies and runs no analytics.</p>
+        </section>
 
-        <h2 id="contact">Contact</h2>
-        <p>Questions about this page can go through <a href="https://github.com/0xCryptonauta/anthology-fe/issues">GitHub Issues</a>. Report a vulnerability privately through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>.</p>
+        <section class="doc-section" id="contact">
+          <p class="eyebrow"><span class="eyebrow-index">07</span> / Contact</p>
+          <h2 class="display-sm">Contact</h2>
+          <p>Questions about this page can go through <a href="https://github.com/0xCryptonauta/anthology-fe/issues">GitHub Issues</a>. Report a vulnerability privately through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>.</p>
+        </section>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 InBytes</p>
-      <ul class="footer-links" role="list">
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="https://github.com/0xCryptonauta/anthology-fe">Source</a></li>
-      </ul>
+      <span>&copy; 2026 InBytes</span>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="security.html">Security</a>
     </div>
   </footer>
 </body>

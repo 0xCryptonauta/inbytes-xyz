@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#0a0a0a">
   <title>InBytes — Anthology, a local-first memory app</title>
   <meta name="description" content="InBytes builds Anthology, a local-first memory app with optional Arbitrum publishing.">
   <link rel="canonical" href="https://inbytes.xyz/">
@@ -25,15 +25,15 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#hero-title">Skip to main content</a>
+  <a class="skip-link" href="#page-title">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">IB</span>
-        <a class="brand-name" href="/">InBytes</a>
-        <span class="brand-product">Anthology</span>
-      </div>
+      <a class="brand" href="/">
+        <img src="/IB_icon-60.png" alt="" width="30" height="29">
+        <span class="brand-name">Anthology</span>
+        <span class="brand-owner">InBytes</span>
+      </a>
 
       <nav class="site-nav" aria-label="Primary">
         <ul role="list">
@@ -46,62 +46,53 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="eyebrow">Local-first memory</p>
-        <h1 id="hero-title" tabindex="-1">Anthology</h1>
-        <p class="hero-lede">Anthology is a local-first memory app. Capture memoirs, organize them into anthologies, keep them on your device, and optionally publish to Arbitrum.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://memory.inbytes.xyz">Open Anthology</a>
-          <a class="button button-secondary" href="https://github.com/0xCryptonauta/anthology-fe">View source</a>
+    <section class="hero-band">
+      <div class="container">
+        <p class="eyebrow">InBytes / Anthology</p>
+        <h1 class="display-xl" id="page-title" tabindex="-1">Anthology</h1>
+        <p class="lead">Anthology is a local-first memory app. Capture memoirs, organize them into anthologies, keep them on your device, and optionally publish to Arbitrum.</p>
+        <div class="actions">
+          <a class="pill pill-primary" href="https://memory.inbytes.xyz">Open Anthology</a>
+          <a class="pill" href="https://github.com/0xCryptonauta/anthology-fe">View source</a>
         </div>
-        <p class="hero-note">The app lives at <code>memory.inbytes.xyz</code>. This domain hosts the product and trust pages.</p>
+        <p class="caption">memory.inbytes.xyz / product + trust pages</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="content-band">
       <div class="container">
-        <h2>What Anthology does</h2>
-        <ul class="feature-list" role="list">
+        <p class="eyebrow"><span class="eyebrow-index">01</span> / Trust</p>
+        <h2 class="display-md">Trust and transparency</h2>
+        <ul class="link-list" role="list">
           <li>
-            <strong>Keeps your memory local.</strong>
-            Memoirs and anthologies live in your browser on your device.
+            <div>
+              <h3 class="display-xs">Privacy</h3>
+              <p>What stays on your device, what publishing makes public, and what the app never asks for.</p>
+            </div>
+            <a class="pill pill-outline-sm" href="privacy.html">Read privacy</a>
           </li>
           <li>
-            <strong>Works without an account.</strong>
-            There is no Anthology account or backend.
+            <div>
+              <h3 class="display-xs">Security</h3>
+              <p>The public source repository, the deployed factory contract, and how to report a vulnerability.</p>
+            </div>
+            <a class="pill pill-outline-sm" href="security.html">Read security</a>
           </li>
           <li>
-            <strong>Publishes only when you choose.</strong>
-            On-chain publishing to Arbitrum is optional and requires a wallet you control.
+            <div>
+              <h3 class="display-xs">Contact</h3>
+              <p>Questions, bug reports, and private security reports all go through GitHub.</p>
+            </div>
+            <a class="pill pill-outline-sm" href="#contact">Contact</a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section">
+    <section class="content-band">
       <div class="container">
-        <h2>Trust and transparency</h2>
-        <div class="trust-list">
-          <article class="trust-card">
-            <h3><a href="privacy.html">Privacy</a></h3>
-            <p>What stays on your device, what publishing makes public, and what the app never asks for.</p>
-          </article>
-          <article class="trust-card">
-            <h3><a href="security.html">Security</a></h3>
-            <p>The public source repository, the deployed factory contract, and how to report a vulnerability.</p>
-          </article>
-          <article class="trust-card">
-            <h3><a href="#contact">Contact</a></h3>
-            <p>Questions, bug reports, and private security reports all go through GitHub.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Verified facts</h2>
+        <p class="eyebrow"><span class="eyebrow-index">02</span> / Facts</p>
+        <h2 class="display-md">Verified facts</h2>
         <dl class="fact-list">
           <div class="fact-row">
             <dt>Product</dt>
@@ -123,36 +114,38 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="content-band">
       <div class="container">
-        <div class="statement">
-          <h2>Security statement</h2>
-          <p><strong>Anthology never asks for a seed phrase or private key.</strong> Publishing is optional and requires a wallet you control.</p>
+        <p class="eyebrow"><span class="eyebrow-index">03</span> / Security</p>
+        <h2 class="display-md">Security statement</h2>
+        <div class="statement-card">
+          <p class="statement"><strong>Anthology never asks for a seed phrase or private key.</strong></p>
+          <p class="body">Publishing is optional and requires a wallet you control.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="content-band" id="contact">
       <div class="container">
-        <h2>Contact</h2>
-        <p>Questions and bug reports go through GitHub. Security reports can be sent privately.</p>
-        <ul class="contact-list" role="list">
-          <li><a href="https://github.com/0xCryptonauta/anthology-fe/issues">Open an issue on GitHub</a></li>
-          <li><a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">Report a vulnerability privately</a></li>
-        </ul>
-        <p class="warning">Never include a seed phrase or private key in a report.</p>
+        <p class="eyebrow"><span class="eyebrow-index">04</span> / Contact</p>
+        <h2 class="display-md">Contact</h2>
+        <p class="lead">Questions and bug reports go through GitHub. Security reports can be sent privately.</p>
+        <div class="contact-actions">
+          <a class="pill" href="https://github.com/0xCryptonauta/anthology-fe/issues">Open an issue on GitHub</a>
+          <a class="pill" href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">Report a vulnerability privately</a>
+        </div>
+        <p class="note">Never include a seed phrase or private key in a report.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 InBytes</p>
-      <ul class="footer-links" role="list">
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="https://github.com/0xCryptonauta/anthology-fe">Source</a></li>
-      </ul>
+      <span>&copy; 2026 InBytes</span>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="security.html">Security</a>
     </div>
   </footer>
 </body>

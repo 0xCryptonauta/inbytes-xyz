@@ -14,6 +14,13 @@ apex domain.
 Cloudflare Pages redirects `.html` requests to the extensionless URL, so the
 canonical URLs and sitemap use `/privacy` and `/security`.
 
+## Design
+
+The visual system follows `DESIGN.md` in this repository: a `#0a0a0a` canvas,
+white outline pills, display type at weight 400 with negative tracking,
+uppercase mono eyebrows, hairline dividers, the official `IB_icon-60.png` mark,
+Inter with a system fallback, and a 50px footer.
+
 ## Local preview
 
 ```bash

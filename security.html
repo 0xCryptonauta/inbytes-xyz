@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#0a0a0a">
   <title>Security — InBytes</title>
   <meta name="description" content="Inspect Anthology's public source code and deployed Arbitrum factory contract, and report vulnerabilities through GitHub Security Advisories.">
   <link rel="canonical" href="https://inbytes.xyz/security">
@@ -29,11 +29,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">IB</span>
-        <a class="brand-name" href="/">InBytes</a>
-        <span class="brand-product">Anthology</span>
-      </div>
+      <a class="brand" href="/">
+        <img src="/IB_icon-60.png" alt="" width="30" height="29">
+        <span class="brand-name">Anthology</span>
+        <span class="brand-owner">InBytes</span>
+      </a>
 
       <nav class="site-nav" aria-label="Primary">
         <ul role="list">
@@ -46,48 +46,68 @@
   </header>
 
   <main>
-    <div class="page-header">
+    <section class="page-hero">
       <div class="container">
         <p class="eyebrow">InBytes / Trust</p>
-        <h1 id="page-title" tabindex="-1">Security</h1>
-        <p class="page-lede">Where to inspect Anthology, what the app will never ask for, and how to report a vulnerability.</p>
+        <h1 class="display-lg" id="page-title" tabindex="-1">Security</h1>
+        <p class="lead">Where to inspect Anthology, what the app will never ask for, and how to report a vulnerability.</p>
         <p class="page-meta">Last updated <time datetime="2026-11-27">27 November 2026</time></p>
       </div>
-    </div>
+    </section>
 
-    <div class="container">
-      <div class="prose">
-        <h2>Public source code</h2>
-        <p>The Anthology client is public at <a href="https://github.com/0xCryptonauta/anthology-fe">0xCryptonauta/anthology-fe</a>. The repository contains the app source, contract ABIs, and deployment workflows.</p>
+    <section class="content-band">
+      <div class="container">
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">01</span> / Source</p>
+          <h2 class="display-sm">Public source code</h2>
+          <p>The Anthology client is public at <a href="https://github.com/0xCryptonauta/anthology-fe">0xCryptonauta/anthology-fe</a>. The repository contains the app source, contract ABIs, and deployment workflows.</p>
+        </section>
 
-        <h2>Factory contract</h2>
-        <p>The production factory contract is deployed on Arbitrum One at <a href="https://arbiscan.io/address/0x82fefba6bdcbcc61d691e2b3887741bf05691a43"><code>0x82fefba6bdcbcc61d691e2b3887741bf05691a43</code></a>. You can inspect the address and its transactions on <a href="https://arbiscan.io/address/0x82fefba6bdcbcc61d691e2b3887741bf05691a43">Arbiscan</a>.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">02</span> / Contract</p>
+          <h2 class="display-sm">Factory contract</h2>
+          <p>The production factory contract is deployed on Arbitrum One at <a href="https://arbiscan.io/address/0x82fefba6bdcbcc61d691e2b3887741bf05691a43"><code>0x82fefba6bdcbcc61d691e2b3887741bf05691a43</code></a>.</p>
+          <a class="pill" href="https://arbiscan.io/address/0x82fefba6bdcbcc61d691e2b3887741bf05691a43">View on Arbiscan</a>
+        </section>
 
-        <div class="statement">
-          <p><strong>Anthology never asks for a seed phrase or private key.</strong> Publishing is optional and requires a wallet you control.</p>
-        </div>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">03</span> / Keys</p>
+          <h2 class="display-sm">Seed phrases and private keys</h2>
+          <div class="statement-card">
+            <p class="statement"><strong>Anthology never asks for a seed phrase or private key.</strong></p>
+            <p class="body">Publishing is optional and requires a wallet you control.</p>
+          </div>
+        </section>
 
-        <h2>Reporting a vulnerability</h2>
-        <p>Report security issues privately through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>. Do not open a public issue for a vulnerability, and never include a seed phrase or private key in a report.</p>
-        <p>The machine-readable security contact is at <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">04</span> / Reporting</p>
+          <h2 class="display-sm">Reporting a vulnerability</h2>
+          <p>Report security issues privately through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>. Do not open a public issue for a vulnerability, and never include a seed phrase or private key in a report.</p>
+          <p>The machine-readable security contact is at <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
+        </section>
 
-        <h2>No audit claim</h2>
-        <p>InBytes does not claim an independent audit or certification for Anthology. The source code and the deployed contract are public so reviewers can inspect them directly.</p>
+        <section class="doc-section">
+          <p class="eyebrow"><span class="eyebrow-index">05</span> / Audit</p>
+          <h2 class="display-sm">No audit claim</h2>
+          <p>InBytes does not claim an independent audit or certification for Anthology. The source code and the deployed contract are public so reviewers can inspect them directly.</p>
+        </section>
 
-        <h2 id="contact">Contact</h2>
-        <p>Non-security questions and bug reports go through <a href="https://github.com/0xCryptonauta/anthology-fe/issues">GitHub Issues</a>. Security reports go through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>.</p>
+        <section class="doc-section" id="contact">
+          <p class="eyebrow"><span class="eyebrow-index">06</span> / Contact</p>
+          <h2 class="display-sm">Contact</h2>
+          <p>Non-security questions and bug reports go through <a href="https://github.com/0xCryptonauta/anthology-fe/issues">GitHub Issues</a>. Security reports go through <a href="https://github.com/0xCryptonauta/anthology-fe/security/advisories/new">GitHub Security Advisories</a>.</p>
+        </section>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 InBytes</p>
-      <ul class="footer-links" role="list">
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="https://github.com/0xCryptonauta/anthology-fe">Source</a></li>
-      </ul>
+      <span>&copy; 2026 InBytes</span>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="security.html">Security</a>
     </div>
   </footer>
 </body>
