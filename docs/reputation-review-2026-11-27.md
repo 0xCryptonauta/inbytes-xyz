@@ -1,11 +1,10 @@
 # Domain reputation review — 2026-11-27
 
-**Status: prepared, not submitted.**
+**Status: MetaMask issue submitted; Blockaid report pending.**
 
-This file records the evidence and copy-paste drafts for the MetaMask and
-Blockaid false-positive reviews. No public issue and no Blockaid report have
-been filed yet. Submit only after the reporter approves the public text and
-supplies the exact warning capture and Blockaid contact email.
+This file records the evidence, the submitted MetaMask issue, and the Blockaid
+draft. The MetaMask issue is public under `0xCryptonauta`. The Blockaid report
+still needs to be submitted through its browser form.
 
 ## Public surfaces
 
@@ -20,6 +19,11 @@ Verified at `2026-11-27T22:04:23Z`.
 | <https://www.inbytes.xyz/> | `301` to `https://inbytes.xyz/`; path and query preserved |
 | <https://memory.inbytes.xyz/> | `200` |
 | <https://memoria.inbytes.xyz/> | `200` |
+
+Always Use HTTPS is enabled. Redirect chains verified:
+
+- `http://inbytes.xyz/privacy?x=1` → `301` → `https://inbytes.xyz/privacy?x=1` → `200`
+- `http://www.inbytes.xyz/privacy?x=1` → `301` → HTTPS `www` → `301` → apex → `200`
 
 The apex previously returned a GitHub Pages `404`. Cloudflare Pages now serves
 the static trust site, and `www` permanently redirects to the apex.
@@ -74,77 +78,52 @@ that requires review rather than a static list edit.
   content and the public wallet address are public and permanent.
 - Anthology never asks for a seed phrase or private key.
 - No independent audit or certification is claimed.
-- Contact: GitHub Issues and GitHub Security Advisories. The domain has no email
-  mailbox.
+- Contact: GitHub Issues and GitHub Security Advisories. `support@inbytes.xyz`
+  is available for the Blockaid report; MX/SPF are configured and a test email
+  was received.
 - DNS is managed in Cloudflare; a verification TXT record can be added if
   required.
 
-## MetaMask submission draft — NOT SUBMITTED
+## MetaMask submission — SUBMITTED
 
-- Form: <https://github.com/MetaMask/eth-phishing-detect/issues/new?template=02-blocklist-removal.yaml>
-- Suggested title: `Review BLOCK verdict for inbytes.xyz and its subdomains`
-- Duplicate checkbox: **checked** (search above returned zero results)
+- **Issue:** <https://github.com/MetaMask/eth-phishing-detect/issues/317094>
+- **Title:** `Review BLOCK verdict for inbytes.xyz and its subdomains`
+- **Author:** `0xCryptonauta`
+- **Submitted:** `2026-11-27T22:42:54Z`
+- **State at submission:** open
+- The issue was created through the GitHub API with the blocklist-removal
+  template content. The repository-template label and assignment were not
+  applied by the API; the body includes the template fields and the duplicate
+  confirmation.
 
-Domains field:
+The submitted body includes the live checks, scanner JSON, static-list check,
+product facts, the warning environment, the exact warning, and the contact
+links.
+
+Exact warning shown in MetaMask (Spanish UI):
 
 ```text
-https://inbytes.xyz/
-https://memory.inbytes.xyz/
-https://memoria.inbytes.xyz/
+Continúa bajo tu propio riesgo
+Este sitio muestra señales de phishing o de actividad para vaciar billeteras. Puede solicitar transacciones diseñadas para robar tus fondos.
+
+Conectarse de todos modos
+Cancelar
 ```
 
-Rationale field:
+Warning environment:
 
-```text
-The domains are being incorrectly classified as malicious. The apex previously
-returned a GitHub Pages 404; it now serves a static, no-JavaScript trust site
-with product, source, contract, privacy, security, and contact information:
-https://inbytes.xyz/
-
-Live surfaces:
-- https://inbytes.xyz/ (200)
-- https://inbytes.xyz/privacy (200)
-- https://inbytes.xyz/security (200)
-- https://inbytes.xyz/.well-known/security.txt (200)
-- https://www.inbytes.xyz/ -> 301 to https://inbytes.xyz/
-- https://memory.inbytes.xyz/ (200)
-- https://memoria.inbytes.xyz/ (200)
-
-Scanner responses at 2026-11-27T22:04:23Z (HTTP 200):
-{"hostname":"inbytes.xyz","recommendedAction":"BLOCK"}
-{"hostname":"memory.inbytes.xyz","recommendedAction":"BLOCK"}
-{"hostname":"memoria.inbytes.xyz","recommendedAction":"BLOCK"}
-
-The current MetaMask/eth-phishing-detect repository (commit f01e3f0) has no
-inbytes.xyz entry in src/config.json and no inbytes match in the repository.
-There is no duplicate issue for inbytes.xyz.
-
-Product: Anthology by InBytes, a local-first memory app. Source:
-https://github.com/0xCryptonauta/anthology-fe. Production factory contract:
-0x82fefba6bdcbcc61d691e2b3887741bf05691a43 on Arbitrum One
-(https://arbiscan.io/address/0x82fefba6bdcbcc61d691e2b3887741bf05691a43).
-
-Anthology stores local data in browser localStorage, has no account or backend,
-and never asks for a seed phrase or private key. Publishing to Arbitrum is
-optional and requires a wallet the user controls. No audit or certification is
-claimed.
-
-DNS TXT verification can be added if required. Contact is available through
-GitHub Issues and GitHub Security Advisories:
-https://github.com/0xCryptonauta/anthology-fe/issues
-https://github.com/0xCryptonauta/anthology-fe/security/advisories/new
-
-Exact MetaMask warning: [attach exact warning text/screenshot before submitting].
-Observed phrase: "Continúa bajo tu propio riesgo".
-```
+- MetaMask injected, desktop browser extension: warning renders.
+- MetaMask mobile in-app browser: the same warning renders.
+- Mobile browser + WalletConnect: warning does not render.
+- The dApp scanner API still returns `BLOCK` for all three hosts regardless of
+  connection method.
 
 ## Blockaid submission draft — NOT SUBMITTED
 
 - Form: <https://report.blockaid.io/mistake>
 - Domains: `https://inbytes.xyz`, `https://memory.inbytes.xyz`,
   `https://memoria.inbytes.xyz`
-- Contact email: **pending** — the domain has no mailbox; use the reporter's
-  personal email or submit the form directly in the browser.
+- Contact email: `support@inbytes.xyz` — MX/SPF verified and test email received.
 
 Rationale:
 
@@ -152,6 +131,11 @@ Rationale:
 These domains are being incorrectly classified as malicious. https://inbytes.xyz
 is the static trust site for Anthology, a local-first memory app by InBytes.
 The app is at https://memory.inbytes.xyz and https://memoria.inbytes.xyz.
+
+The visible warning renders when MetaMask is injected: the desktop browser
+extension and the MetaMask mobile in-app browser. It does not render when the
+app is opened in a normal mobile browser and connected through WalletConnect.
+The dApp scanner API still returns BLOCK for all three hosts.
 
 Product facts:
 - Source: https://github.com/0xCryptonauta/anthology-fe
@@ -166,8 +150,8 @@ Live surfaces: https://inbytes.xyz/, https://inbytes.xyz/privacy,
 https://inbytes.xyz/security, https://inbytes.xyz/.well-known/security.txt,
 https://memory.inbytes.xyz/, https://memoria.inbytes.xyz/.
 
-DNS TXT verification can be added if required. Contact:
-https://github.com/0xCryptonauta/anthology-fe/issues and
+DNS TXT verification can be added if required. Contact: support@inbytes.xyz.
+GitHub: https://github.com/0xCryptonauta/anthology-fe/issues and
 https://github.com/0xCryptonauta/anthology-fe/security/advisories/new.
 ```
 
@@ -175,13 +159,13 @@ https://github.com/0xCryptonauta/anthology-fe/security/advisories/new.
 
 | Channel | Status | Reference | UTC timestamp |
 | --- | --- | --- | --- |
-| MetaMask eth-phishing-detect issue | Not submitted | — | — |
+| MetaMask eth-phishing-detect issue | **Submitted** | <https://github.com/MetaMask/eth-phishing-detect/issues/317094> | `2026-11-27T22:42:54Z` |
 | Blockaid false-positive report | Not submitted | — | — |
 
 ## Next steps
 
-1. Capture the exact MetaMask warning text/screenshot.
-2. Approve the public MetaMask issue text.
-3. Submit the MetaMask issue and save its URL here.
-4. Submit the Blockaid report with the contact email and save its reference here.
+1. ~~Capture the exact MetaMask warning text/screenshot.~~ Done.
+2. ~~Approve the public MetaMask issue text.~~ Done.
+3. ~~Submit the MetaMask issue and save its URL here.~~ Done.
+4. Submit the Blockaid report with `support@inbytes.xyz` and save its reference.
 5. Recheck the scanner after reviewers respond and record the final evidence.
