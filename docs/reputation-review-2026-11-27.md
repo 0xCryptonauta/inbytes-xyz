@@ -1,10 +1,11 @@
 # Domain reputation review — 2026-11-27
 
-**Status: MetaMask issue submitted; Blockaid report pending.**
+**Status: MetaMask issue submitted; Blockaid report submitted; awaiting reviewer responses.**
 
-This file records the evidence, the submitted MetaMask issue, and the Blockaid
-draft. The MetaMask issue is public under `0xCryptonauta`. The Blockaid report
-still needs to be submitted through its browser form.
+This file records the evidence, the submitted MetaMask issue, and the submitted
+Blockaid report. The MetaMask issue is public under `0xCryptonauta`. Blockaid
+returned no reference ID and no confirmation email; the submission is recorded
+from the successful browser request below.
 
 ## Public surfaces
 
@@ -45,6 +46,8 @@ Results at `2026-11-27T22:04:23Z` (HTTP `200` for each request):
 {"hostname":"memory.inbytes.xyz","recommendedAction":"BLOCK"}
 {"hostname":"memoria.inbytes.xyz","recommendedAction":"BLOCK"}
 ```
+
+Rechecked at `2026-11-27T22:52:49Z`: still `BLOCK` for all three.
 
 ## Static-list check
 
@@ -91,6 +94,7 @@ that requires review rather than a static list edit.
 - **Author:** `0xCryptonauta`
 - **Submitted:** `2026-11-27T22:42:54Z`
 - **State at submission:** open
+- **State at `2026-11-27T22:52:49Z`:** open, no comments
 - The issue was created through the GitHub API with the blocklist-removal
   template content. The repository-template label and assignment were not
   applied by the API; the body includes the template fields and the duplicate
@@ -118,14 +122,27 @@ Warning environment:
 - The dApp scanner API still returns `BLOCK` for all three hosts regardless of
   connection method.
 
-## Blockaid submission draft — NOT SUBMITTED
+## Blockaid submission — SUBMITTED
 
-- Form: <https://report.blockaid.io/mistake>
-- Domains: `https://inbytes.xyz`, `https://memory.inbytes.xyz`,
-  `https://memoria.inbytes.xyz`
-- Contact email: `support@inbytes.xyz` — MX/SPF verified and test email received.
+- **Form:** <https://report.blockaid.io/mistake>
+- **Submitted:** `2026-11-27T22:48:24Z`
+- **Endpoint:** `POST https://report.blockaid.io/api/submitAddressForm` → `200`
+- **First attempt:** `2026-11-27T22:46:53Z` → `504`; the retry succeeded.
+- **Success route:** <https://report.blockaid.io/submittionSuccessfully>
+  (Blockaid's spelling).
+- **Reference:** no submission ID was displayed or returned.
+- **Email confirmation:** none received at `support@inbytes.xyz` as of
+  `2026-11-27T22:52:49Z`; the form may only email if Blockaid needs follow-up.
+- **Payload:** classification `Benign`; domain `https://inbytes.xyz`; chain
+  `Arbitrum One`; wallet `MetaMask / WalletConnect`; address
+  `0x82fefba6bdcbcc61d691e2b3887741bf05691a43`; reporter
+  `support@inbytes.xyz`.
+- **Domains covered:** the form has one domain field; `https://inbytes.xyz` was
+  submitted and both app hosts are documented in the description.
+- **Contact email:** `support@inbytes.xyz` — MX/SPF verified and a test email
+  was received.
 
-Rationale:
+Submitted description:
 
 ```text
 These domains are being incorrectly classified as malicious. https://inbytes.xyz
@@ -160,12 +177,15 @@ https://github.com/0xCryptonauta/anthology-fe/security/advisories/new.
 | Channel | Status | Reference | UTC timestamp |
 | --- | --- | --- | --- |
 | MetaMask eth-phishing-detect issue | **Submitted** | <https://github.com/MetaMask/eth-phishing-detect/issues/317094> | `2026-11-27T22:42:54Z` |
-| Blockaid false-positive report | Not submitted | — | — |
+| Blockaid false-positive report | **Submitted** | `POST 200`; success route; no ID | `2026-11-27T22:48:24Z` |
 
 ## Next steps
 
 1. ~~Capture the exact MetaMask warning text/screenshot.~~ Done.
 2. ~~Approve the public MetaMask issue text.~~ Done.
 3. ~~Submit the MetaMask issue and save its URL here.~~ Done.
-4. Submit the Blockaid report with `support@inbytes.xyz` and save its reference.
-5. Recheck the scanner after reviewers respond and record the final evidence.
+4. ~~Submit the Blockaid report with `support@inbytes.xyz`.~~ Done; no reference
+   ID or confirmation email was returned.
+5. Monitor the MetaMask issue and `support@inbytes.xyz`, then recheck the
+   scanner after reviewers respond.
+6. Record the final scanner evidence and close Task 6.
