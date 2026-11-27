@@ -1,0 +1,24 @@
+{
+  "name": "InBytes",
+  "short_name": "InBytes",
+  "description": "InBytes builds Anthology, a local-first memory app with optional Arbitrum publishing.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "/IB_icon.png",
+      "sizes": "298x292",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/IB_icon-60.png",
+      "sizes": "60x59",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
