@@ -7,9 +7,12 @@ apex domain.
 ## Pages
 
 - `/` — product overview, verified facts, security statement, and contact.
-- `/privacy.html` — privacy behavior.
-- `/security.html` — security and vulnerability reporting.
+- `/privacy` (source: `privacy.html`) — privacy behavior.
+- `/security` (source: `security.html`) — security and vulnerability reporting.
 - `/404.html` — not-found page.
+
+Cloudflare Pages redirects `.html` requests to the extensionless URL, so the
+canonical URLs and sitemap use `/privacy` and `/security`.
 
 ## Local preview
 
@@ -22,7 +25,7 @@ Open <http://127.0.0.1:8080/>.
 ## Validation
 
 ```bash
-bunx html-validate index.html
+bunx html-validate index.html privacy.html security.html 404.html
 ```
 
 The repository has no build step. `.htmlvalidate.json` extends the recommended
@@ -32,9 +35,53 @@ flex/grid display removes them.
 
 ## Deployment
 
-Cloudflare Pages project `inbytes-root`, production branch `main`, no build
-command, output directory `.`. DNS remains in Cloudflare. Apex and `www` changes
-must never touch `memory.inbytes.xyz` or `memoria.inbytes.xyz`.
+- **Cloudflare Pages project:** `inbytes-root`
+- **Production branch:** `main`
+- **Build command:** none
+- **Output directory:** `.`
+- **Pages URL:** <https://inbytes-root.pages.dev>
+- **Custom domains:** `inbytes.xyz` and `www.inbytes.xyz` (`www` permanently
+  redirects to the apex)
+
+### First deploy
+
+The project was created through the Cloudflare API and the initial deployment
+was uploaded with Wrangler from a clean staging directory.
+
+To enable automatic deploys, connect the repository in the Pages dashboard:
+
+1. Workers & Pages → `inbytes-root` → Settings → Builds & deployments.
+2. Connect `0xCryptonauta/inbytes-xyz`.
+3. Production branch `main`, build command empty, output directory `.`.
+
+### DNS and TLS
+
+1. Add `inbytes.xyz` as a Pages custom domain. Replace only the existing apex
+   proxied record that currently returns the GitHub Pages 404.
+2. Add `www.inbytes.xyz` as a custom domain. If the dashboard does not create
+   the record, add a proxied CNAME from `www` to `inbytes-root.pages.dev`.
+3. Create a Cloudflare Redirect Rule: when the hostname is `www.inbytes.xyz`,
+   redirect to `https://inbytes.xyz` with a 301 and preserve the path and query
+   string.
+4. Wait for both custom domains to show **Active** before verifying.
+5. Do not change records for `memory.inbytes.xyz` or `memoria.inbytes.xyz`.
+
+### Verify
+
+```bash
+curl -sSI https://inbytes.xyz/ | grep -iE '^(HTTP|content-type|server)'
+curl -sSI https://www.inbytes.xyz/ | grep -iE '^(HTTP|location)'
+curl -fsS https://inbytes.xyz/ | grep -F 'local-first memory app'
+curl -fsS https://inbytes.xyz/.well-known/security.txt | grep -F 'Canonical:'
+curl -fsS https://memory.inbytes.xyz/ >/dev/null
+curl -fsS https://memoria.inbytes.xyz/ >/dev/null
+```
+
+Expected: the apex returns HTTP 200 with HTML, `www` returns a permanent
+redirect to the apex, the landing copy is present, `security.txt` is reachable,
+and both app hosts still return successfully.
+
+## Repository rules
 
 ## Repository rules
 
